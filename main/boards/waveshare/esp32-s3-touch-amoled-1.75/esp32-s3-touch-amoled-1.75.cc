@@ -274,7 +274,7 @@ gpio_set_pull_mode(GPIO_NUM_16, GPIO_PULLUP_ONLY);
         panel_config.bits_per_pixel = 16;
         panel_config.vendor_config = (void* )&vendor_config;
         ESP_ERROR_CHECK(esp_lcd_new_panel_co5300(panel_io, &panel_config, &panel));
-        esp_lcd_panel_set_gap(panel, 0, 0);
+        esp_lcd_panel_set_gap(panel, 0, 0x06);
         esp_lcd_panel_reset(panel);
         esp_lcd_panel_init(panel);
         esp_lcd_panel_invert_color(panel, false);
