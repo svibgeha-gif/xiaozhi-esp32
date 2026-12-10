@@ -156,19 +156,19 @@ private:
     PowerSaveTimer* power_save_timer_;
 
     void InitializePowerSaveTimer() {
-        power_save_timer_ = new PowerSaveTimer(-1, 60, 300);
+      power_save_timer_ = new PowerSaveTimer(-1, 60, 300);
         power_save_timer_->OnEnterSleepMode([this]() {
-            if (pmic_ && pmic_->IsVbusGood()) return;
+            if (pmic_ && (pmic_->ReadReg(0x00) & 0x20)) return;
             GetDisplay()->SetPowerSaveMode(true);
             GetBacklight()->SetBrightness(20); });
         power_save_timer_->OnExitSleepMode([this]() {
             GetDisplay()->SetPowerSaveMode(false);
             GetBacklight()->RestoreBrightness(); });
         power_save_timer_->OnShutdownRequest([this](){ 
-            if (pmic_ && pmic_->IsVbusGood()) return;
+            if (pmic_ && (pmic_->ReadReg(0x00) & 0x20)) return;
             GetDisplay()->SetPowerSaveMode(true);
             GetBacklight()->SetBrightness(0); });
-        power_save_timer_->SetEnabled(true);
+        power_save_timer_->SetEnabled(true); 
     }
 
     void InitializeCodecI2c() {
