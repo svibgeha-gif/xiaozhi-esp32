@@ -120,6 +120,7 @@ public:
         lv_obj_set_style_pad_left(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
+        lv_obj_add_flag(lv_scr_act(), LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(lv_scr_act(), [](lv_event_t* e) {
             Application::GetInstance().ToggleChatState();
         }, LV_EVENT_CLICKED, NULL);
