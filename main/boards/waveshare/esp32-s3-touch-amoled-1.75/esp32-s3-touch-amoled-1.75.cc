@@ -119,6 +119,9 @@ public:
         lv_obj_set_style_pad_left(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
+        lv_obj_add_event_cb(lv_scr_act(), [](lv_event_t* e) {
+            Application::GetInstance().ToggleChatState();
+        }, LV_EVENT_CLICKED, NULL);
     }
 };
 
@@ -146,6 +149,7 @@ private:
     i2c_master_bus_handle_t i2c_bus_;
     Pmic* pmic_ = nullptr;
     Button boot_button_;
+    Button ext_button_{GPIO_NUM_16};
     CustomLcdDisplay* display_;
     CustomBacklight* backlight_;
     esp_io_expander_handle_t io_expander = NULL;
@@ -154,13 +158,16 @@ private:
     void InitializePowerSaveTimer() {
         power_save_timer_ = new PowerSaveTimer(-1, 60, 300);
         power_save_timer_->OnEnterSleepMode([this]() {
+            if (pmic_ && pmic_->IsVbusGood()) return;
             GetDisplay()->SetPowerSaveMode(true);
             GetBacklight()->SetBrightness(20); });
         power_save_timer_->OnExitSleepMode([this]() {
             GetDisplay()->SetPowerSaveMode(false);
             GetBacklight()->RestoreBrightness(); });
         power_save_timer_->OnShutdownRequest([this](){ 
-            pmic_->PowerOff(); });
+            if (pmic_ && pmic_->IsVbusGood()) return;
+            GetDisplay()->SetPowerSaveMode(true);
+            GetBacklight()->SetBrightness(0); });
         power_save_timer_->SetEnabled(true);
     }
 
@@ -212,7 +219,9 @@ private:
             }
             app.ToggleChatState();
         });
-
+ext_button_.OnClick([this]() {
+            Application::GetInstance().ToggleChatState();
+        });
 #if CONFIG_USE_DEVICE_AEC
         boot_button_.OnDoubleClick([this]() {
             auto& app = Application::GetInstance();
