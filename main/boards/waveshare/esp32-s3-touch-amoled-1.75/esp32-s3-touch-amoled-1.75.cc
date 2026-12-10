@@ -117,14 +117,16 @@ public:
         // Call parent SetupUI() first to create all lvgl objects
         SpiLcdDisplay::SetupUI();
 
-        DisplayLockGuard lock(this);
+                DisplayLockGuard lock(this);
         lv_obj_set_style_pad_left(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
+        lv_display_set_rotation(display_, LV_DISPLAY_ROTATION_90);
         lv_obj_add_flag(lv_layer_top(), LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(lv_layer_top(), [](lv_event_t* e) {
             Application::GetInstance().ToggleChatState();
         }, LV_EVENT_CLICKED, NULL);
+
     }
 };
 
