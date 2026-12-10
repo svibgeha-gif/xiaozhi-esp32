@@ -122,8 +122,9 @@ public:
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
         lv_display_set_rotation(display_, LV_DISPLAY_ROTATION_270);
-        lv_obj_set_size(lv_obj_get_child(lv_scr_act(), 0), 480, 480);
-        lv_obj_set_pos(lv_obj_get_child(lv_scr_act(), 0), -7, -7);
+        lv_obj_set_size(lv_obj_get_child(lv_scr_act(), 0), 466, 466);
+        lv_obj_set_pos(lv_obj_get_child(lv_scr_act(), 0), 0, 0);
+        lv_obj_set_scrollbar_mode(lv_obj_get_child(lv_scr_act(), 0), LV_SCROLLBAR_MODE_OFF);
         lv_obj_set_style_bg_color(lv_scr_act(), lv_color_black(), 0);
         lv_obj_add_flag(lv_layer_top(), LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(lv_layer_top(), [](lv_event_t* e) {
